@@ -418,7 +418,7 @@ public class FormDefinitionServiceImpl extends ServiceImpl<FormDefinitionMapper,
         menuFormData.setType(MenuTypeEnum.MENU.getValue());
         menuFormData.setRouteName(routeName);
         menuFormData.setRoutePath(form.getFormKey());
-        menuFormData.setComponent("dynamic-form/render");
+        menuFormData.setComponent("extensions/dynamic-form/render");
         menuFormData.setParams(List.of(new KeyValue("formKey", form.getFormKey())));
         menuFormData.setVisible(1);
         menuFormData.setSort(1);

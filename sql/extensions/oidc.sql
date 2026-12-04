@@ -3,7 +3,7 @@
 -- 身份绑定由用户在个人中心自助完成，不设管理权限：开关由 security.oidc 控制。
 
 INSERT IGNORE INTO `sys_menu` (`id`, `parent_id`, `tree_path`, `name`, `type`, `route_name`, `route_path`, `component`, `perm`, `keep_alive`, `visible`, `sort`, `icon`, `redirect`, `create_time`, `update_time`, `params`) VALUES
- (92, 0, '0', '应用中心', 'M', 'AppCenter', '/apps', 'workspace/apps/index', NULL, 1, 1, 10, 'el-icon-Grid', NULL, now(), now(), NULL);
+ (92, 0, '0', '应用中心', 'M', 'AppCenter', '/apps', 'extensions/oidc/apps/index', NULL, 1, 1, 10, 'el-icon-Grid', NULL, now(), now(), NULL);
 
 -- 身份绑定改为个人中心自助，清理早期脚本建立的管理员代绑权限。
 DELETE FROM `sys_role_menu` WHERE `menu_id` IN (10190, 10191, 10192, 10193);
