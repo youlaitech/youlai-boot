@@ -160,18 +160,17 @@ security:
 
 # AI 对话（可选）
 
-spring:
-  ai:
-    openai:
-      # 百炼 OpenAI 兼容地址；切换服务商时修改
-      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
-      api-key: "" # 填写服务商 API 密钥
-      chat:
-        model: qwen3.7-flash
-        temperature: 0.3
-        # 百炼扩展参数，切换服务商时按需调整
-        extra-body:
-          "[enable_thinking]": false
+ai:
+  openai:
+    # 百炼 OpenAI 兼容地址；切换服务商时修改
+    base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    api-key: "" # 填写服务商 API 密钥
+    chat:
+      model: deepseek-v4.1-flash
+      temperature: 0.3
+      # 百炼扩展参数，切换服务商时按需调整
+      extra-body:
+        "[enable_thinking]": false
 
 ---
 

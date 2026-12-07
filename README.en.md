@@ -218,21 +218,20 @@ youlai-boot/
 
 These are off by default.
 
-**AI**: fill the key in the active profile and add `spring.ai.model.chat: openai`.
+**AI**: fill the key in the active profile and add `ai.model.chat: openai`.
 
 ```yaml
-spring:
-  ai:
-    model:
-      chat: openai
-    openai:
-      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
-      api-key: ""
-      chat:
-        model: qwen3.7-flash
-        temperature: 0.3
-        extra-body:
-          "[enable_thinking]": false
+ai:
+  model:
+    chat: openai
+  openai:
+    base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    api-key: ""
+    chat:
+      model: deepseek-v4.1-flash
+      temperature: 0.3
+      extra-body:
+        "[enable_thinking]": false
 ```
 
 **Workflow**: run the extension script to import menus, demo roles and forms (no `ACT_*` tables), then enable the switch in the active profile.

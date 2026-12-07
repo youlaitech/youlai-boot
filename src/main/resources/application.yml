@@ -21,20 +21,9 @@ spring:
     multipart:
       max-file-size: 50MB # 单个文件上限
       max-request-size: 50MB # 整个 multipart 请求上限
-  ai:
-    model:
-      # 未启用的模型类型默认关闭，环境配置按需开启
-      chat: none
-      embedding: none
-      image: none
-      moderation: none
-      audio:
-        speech: none
-        transcription: none
 
 # 数据访问
 mybatis-plus:
-  mapper-locations: classpath*:/mapper/**/*.xml
   global-config:
     db-config:
       id-type: none

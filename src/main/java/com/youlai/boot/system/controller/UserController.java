@@ -57,7 +57,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * 用户管理控制器.
+ * 用户管理控制器
  *
  * @author Ray.Hao
  * @since 4.3.1
@@ -126,9 +126,6 @@ public class UserController {
         return Result.judge(result);
     }
 
-    /**
-     * 修改用户状态，仅接受0或1
-     */
     @Operation(summary = "修改用户状态")
     @PatchMapping(value = "/{userId}/status")
     @PreAuthorize("@ss.hasPerm('sys:user:update')")
@@ -169,7 +166,6 @@ public class UserController {
         response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
         response.setHeader("Content-Disposition", "attachment; filename=" + URLEncoder.encode(fileName, StandardCharsets.UTF_8));
 
-        // 表头取自 UserImportForm 的 @ExcelProperty，写入空列表即只产出表头
         try (ServletOutputStream outputStream = response.getOutputStream()) {
             EasyExcel.write(outputStream, UserImportForm.class)
                     .sheet("用户导入")
