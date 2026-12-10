@@ -207,17 +207,19 @@ youlai-boot/
 
 ### AI 辅助
 
-在当前环境配置中填写密钥，并加上 `ai.model.chat: openai`。
+在当前环境配置中打开开关并填写密钥：
 
 ```yaml
 ai:
-  model:
-    chat: openai
+  enabled: true
   openai:
     base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
     api-key: ""
     chat:
       model: deepseek-v4.1-flash
+      temperature: 0.3
+      extra-body:
+        "[enable_thinking]": false
 ```
 
 ### 工作流

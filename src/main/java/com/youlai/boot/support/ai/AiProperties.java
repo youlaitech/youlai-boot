@@ -9,7 +9,7 @@ import java.util.Map;
 /**
  * OpenAI 兼容接口配置
  *
- * @since 4.15.2
+ * @since 4.16.0
  */
 @Data
 @ConfigurationProperties(prefix = "ai.openai")

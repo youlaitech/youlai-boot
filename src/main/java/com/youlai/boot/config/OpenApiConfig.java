@@ -42,8 +42,9 @@ public class OpenApiConfig {
 
         return new OpenAPI()
                 .info(new Info()
-                        .title("管理系统 API 文档")
-                        .description("本文档涵盖管理系统的所有API接口，包括登录认证、用户管理、角色管理、部门管理等功能模块，提供详细的接口说明和使用指南。")
+                        .title("youlai-boot 接口文档")
+                        .description("youlai 全家桶（Java/Spring Boot 4）权限管理后台接口文档")
+                        .version("4.16.0")
                         .license(new License()
                                 .name("Apache License 2.0")
                                 .url("http://www.apache.org/licenses/LICENSE-2.0")

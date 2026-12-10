@@ -6,7 +6,7 @@
 
     <groupId>com.youlai</groupId>
     <artifactId>youlai-boot</artifactId>
-    <version>4.15.2</version>
+    <version>4.16.0</version>
     <description>基于 Java 17 + SpringBoot 4 + Spring Security 构建的权限管理系统。</description>
 
     <parent>
@@ -72,7 +72,7 @@
         <bouncycastle.version>1.84</bouncycastle.version>
 
         <!-- apishow 接口文档 UI -->
-        <apishow.version>0.4.0</apishow.version>
+        <apishow.version>0.4.2</apishow.version>
 
     </properties>
 

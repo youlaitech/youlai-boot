@@ -31,7 +31,7 @@ import java.util.function.Supplier;
  * OpenAI 兼容接口的对话服务实现
  *
  * @author Ray.Hao
- * @since 4.15.2
+ * @since 4.16.0
  */
 @Service
 @EnableConfigurationProperties(AiProperties.class)
@@ -41,7 +41,7 @@ public class OpenAiChatServiceImpl implements AiChatService {
     private static final String CHAT_COMPLETIONS_PATH = "/chat/completions";
 
     private static final String DISABLED_MESSAGE =
-            "AI 功能未开启，请配置 ai.openai.api-key 并将 ai.model.chat 置为 openai";
+            "AI 功能未开启，请将 ai.enabled 置为 true 并配置 ai.openai.api-key";
 
     private final RestClient restClient;
 
@@ -49,14 +49,14 @@ public class OpenAiChatServiceImpl implements AiChatService {
 
     private final JsonMapper jsonMapper;
 
-    private final String modelType;
+    private final boolean enabled;
 
     public OpenAiChatServiceImpl(RestClient.Builder builder, AiProperties properties, JsonMapper jsonMapper,
-                                 @Value("${ai.model.chat:}") String modelType) {
+                                 @Value("${ai.enabled:false}") boolean enabled) {
         this.restClient = builder.build();
         this.properties = properties;
         this.jsonMapper = jsonMapper;
-        this.modelType = modelType;
+        this.enabled = enabled;
     }
 
     @Override
@@ -118,7 +118,7 @@ public class OpenAiChatServiceImpl implements AiChatService {
      */
     private void ensureConfigured() {
         AiProperties.Chat chat = properties.getChat();
-        if (!"openai".equals(modelType) || StrUtil.isBlank(properties.getBaseUrl())
+        if (!enabled || StrUtil.isBlank(properties.getBaseUrl())
                 || StrUtil.isBlank(properties.getApiKey()) || chat == null || StrUtil.isBlank(chat.getModel())) {
             throw new BusinessException(DISABLED_MESSAGE);
         }

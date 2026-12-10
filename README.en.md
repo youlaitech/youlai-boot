@@ -218,12 +218,11 @@ youlai-boot/
 
 These are off by default.
 
-**AI**: fill the key in the active profile and add `ai.model.chat: openai`.
+**AI**: set `ai.enabled: true` and fill the key in the active profile.
 
 ```yaml
 ai:
-  model:
-    chat: openai
+  enabled: true
   openai:
     base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
     api-key: ""

@@ -102,31 +102,39 @@ springdoc:
 # 接口文档 UI
 apishow:
   enabled: true # 启用文档页面与静态资源
-  path: /doc.html # 文档入口路径，页面资源固定在 /apishow/
+  # 文档入口路径，页面资源固定在 /apishow/
+  path: /doc.html
 
 ---
 
 # 邮件、短信、小程序与定时任务（可选）
-
 spring:
   # 邮件（可选）
   mail:
-    host: "" # SMTP 地址，如 smtp.example.com
-    username: "" # SMTP 登录账号，如 noreply@example.com
-    password: "" # SMTP 密码或邮箱授权码，由邮件服务商提供
-    from: "" # 发件人地址，如 noreply@example.com，通常与 username 一致
+    # SMTP 地址，如 smtp.example.com
+    host: ""
+    # SMTP 登录账号，如 noreply@example.com
+    username: ""
+    # SMTP 密码或邮箱授权码，由邮件服务商提供
+    password: ""
+    # 发件人地址，如 noreply@example.com，通常与 username 一致
+    from: ""
 
 # 阿里云短信（可选）
 sms:
   aliyun:
-    access-key-id: "" # 在阿里云 RAM 控制台创建的 AccessKey ID
+    # 在阿里云 RAM 控制台创建的 AccessKey ID
+    access-key-id: ""
     access-key-secret: "" # 与 AccessKey ID 配套的密钥
-    sign-name: "" # 短信控制台审核通过的签名名称，如 示例科技
+    # 短信控制台审核通过的签名名称，如 示例科技
+    sign-name: ""
     # 模板 CODE 从短信控制台获取，格式如 SMS_123456789
     templates:
       register: "" # 注册验证码模板（预留）
-      login: "" # 登录验证码模板，模板变量使用 ${code}
-      change-mobile: "" # 修改手机号验证码模板，模板变量使用 ${code}
+      # 登录验证码模板，模板变量使用 ${code}
+      login: ""
+      # 修改手机号验证码模板，模板变量使用 ${code}
+      change-mobile: ""
 
 # 微信小程序（可选）
 wx:
@@ -145,10 +153,7 @@ xxl:
     executor:
       appname: xxl-job-executor-${spring.application.name}
 
----
-
 # OIDC 统一认证（可选）
-
 security:
   oidc:
     enabled: false
@@ -159,11 +164,9 @@ security:
     # 认证成功后的前端回跳地址，如 http://localhost:3000/#/oidc/callback
     frontend-callback-uri: ""
 
----
-
 # AI 对话（可选）
-
 ai:
+  enabled: false # AI 辅助总开关
   openai:
     # 百炼 OpenAI 兼容地址；切换服务商时修改
     base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
@@ -175,16 +178,11 @@ ai:
       extra-body:
         "[enable_thinking]": false
 
----
-
 # 工作流（可选）
-
 flowable:
-  # 总开关，同时控制业务组件和引擎
-  process:
+  process: # 总开关，同时控制业务组件和引擎
     enabled: false
-  # 使用系统账号体系，不启用 IDM 和事件注册表
-  idm:
+  idm: # 使用系统账号体系，不启用 IDM 和事件注册表
     enabled: false
   eventregistry:
     enabled: false
