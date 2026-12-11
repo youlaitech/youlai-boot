@@ -49,22 +49,51 @@
 
 ## 系统预览
 
+**接口文档**
+
+<table align="center">
+  <tr>
+    <td><img alt="接口文档总览" width="400" src="./docs/images/preview/api-docs-overview.png"></td>
+    <td><img alt="响应字段注释" width="400" src="./docs/images/preview/api-docs-response-comments.png"></td>
+  </tr>
+</table>
+
 **PC 端**
 
 <table align="center">
   <tr>
-    <td><img alt="PC预览1" width="400" src="./docs/images/preview/pc-01.png"></td>
-    <td><img alt="PC预览2" width="400" src="./docs/images/preview/pc-02.png"></td>
+    <td><img alt="登录" width="400" src="./docs/images/preview/pc-login.png"></td>
+    <td><img alt="首页" width="400" src="./docs/images/preview/pc-dashboard.png"></td>
   </tr>
   <tr>
-    <td><img alt="PC预览3" width="400" src="./docs/images/preview/pc-03.png"></td>
-    <td><img alt="PC预览4" width="400" src="./docs/images/preview/pc-04.png"></td>
-  </tr>
-  <tr>
-    <td><img alt="PC预览5" width="400" src="./docs/images/preview/pc-05.png"></td>
-    <td><img alt="PC预览6" width="400" src="./docs/images/preview/pc-06.png"></td>
+    <td><img alt="用户" width="400" src="./docs/images/preview/pc-user.png"></td>
+    <td><img alt="角色" width="400" src="./docs/images/preview/pc-role.png"></td>
   </tr>
 </table>
+
+<details>
+<summary><strong>更多截图（菜单 / 代码生成 / 动态表单 / 数据大屏 / 工作流）</strong></summary>
+
+<table align="center">
+  <tr>
+    <td><img alt="菜单" width="400" src="./docs/images/preview/pc-menu.png"></td>
+    <td><img alt="菜单AI推断" width="400" src="./docs/images/preview/pc-menu-ai-fill.png"></td>
+  </tr>
+  <tr>
+    <td><img alt="代码生成AI推断配置" width="400" src="./docs/images/preview/pc-codegen-ai-config.png"></td>
+    <td><img alt="代码生成" width="400" src="./docs/images/preview/pc-codegen.png"></td>
+  </tr>
+  <tr>
+    <td><img alt="动态表单" width="400" src="./docs/images/preview/pc-dynamic-form.png"></td>
+    <td><img alt="数据大屏" width="400" src="./docs/images/preview/pc-data-screen.png"></td>
+  </tr>
+  <tr>
+    <td><img alt="工作流设计" width="400" src="./docs/images/preview/pc-workflow-design.png"></td>
+    <td><img alt="工作流发起" width="400" src="./docs/images/preview/pc-workflow-start.png"></td>
+  </tr>
+</table>
+
+</details>
 
 **移动端**
 
