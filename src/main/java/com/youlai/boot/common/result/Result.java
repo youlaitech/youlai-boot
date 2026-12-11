@@ -1,6 +1,7 @@
 package com.youlai.boot.common.result;
 
 import cn.hutool.core.util.StrUtil;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -14,10 +15,13 @@ import java.io.Serializable;
 @Data
 public class Result<T> implements Serializable {
 
+    @Schema(description = "业务码，00000 表示成功", example = "00000")
     private String code;
 
+    @Schema(description = "业务数据")
     private T data;
 
+    @Schema(description = "提示信息", example = "成功")
     private String msg;
 
     public static <T> Result<T> success() {

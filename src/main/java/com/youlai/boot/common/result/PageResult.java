@@ -1,6 +1,7 @@
 package com.youlai.boot.common.result;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -16,10 +17,13 @@ import java.util.List;
 @Data
 public class PageResult<T> implements Serializable {
 
+    @Schema(description = "业务码，00000 表示成功", example = "00000")
     private String code;
 
+    @Schema(description = "提示信息", example = "成功")
     private String msg;
 
+    @Schema(description = "分页数据")
     private PageData<T> data;
 
     /**
@@ -59,8 +63,10 @@ public class PageResult<T> implements Serializable {
     @Data
     public static class PageData<T> {
 
+        @Schema(description = "数据列表")
         private List<T> list;
 
+        @Schema(description = "总记录数", example = "0")
         private long total;
     }
 
