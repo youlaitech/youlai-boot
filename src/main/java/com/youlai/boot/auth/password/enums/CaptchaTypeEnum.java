@@ -8,6 +8,9 @@ package com.youlai.boot.auth.password.enums;
  */
 public enum CaptchaTypeEnum {
 
+    /** 现代彩字验证码 */
+    MODERN,
+
     /** 圆圈干扰验证码 */
     CIRCLE,
 

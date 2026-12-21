@@ -5,7 +5,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
 /**
- * 验证码配置属性；默认使用圆圈干扰的算术验证码，可按需覆盖
+ * 验证码配置属性；默认使用现代彩字算术验证码，可按需覆盖
  *
  * @author Ray.Hao
  * @since 2023/11/24
@@ -15,8 +15,8 @@ import org.springframework.stereotype.Component;
 @Data
 public class CaptchaProperties {
 
-    /** 验证码类型  circle-圆圈干扰验证码|gif-Gif验证码|line-干扰线验证码|shear-扭曲干扰验证码 */
-    private String type = "circle";
+    /** 验证码类型  modern-现代彩字验证码|circle-圆圈干扰验证码|gif-Gif验证码|line-干扰线验证码|shear-扭曲干扰验证码 */
+    private String type = "modern";
 
     /** 验证码图片宽度 */
     private int width = 120;
@@ -59,7 +59,7 @@ public class CaptchaProperties {
         /** 字体样式  0-普通|1-粗体|2-斜体 */
         private int weight = 1;
         /** 字体大小 */
-        private int size = 24;
+        private int size = 28;
     }
 
 

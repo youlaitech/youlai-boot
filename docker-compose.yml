@@ -1,0 +1,60 @@
+# 本地中间件编排：MySQL、Redis、RustFS
+#
+# 启动：docker compose up -d
+# 停止：docker compose down（加 -v 同时删除数据卷）
+#
+# - MySQL 首次启动执行 sql/youlai-admin.sql，数据卷已存在时跳过，改脚本后重跑需 down -v
+# - 端口只绑本机回环，应用连 localhost:3306 / 6379 / 9000
+# - 数据持久化用命名卷，不写入项目目录
+
+name: youlai-boot
+
+services:
+  mysql:
+    image: mysql:8.0.29
+    container_name: mysql
+    restart: unless-stopped
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_0900_ai_ci
+    environment:
+      - TZ=Asia/Shanghai
+      - LANG=en_US.UTF-8
+      - MYSQL_ROOT_PASSWORD=123456
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./sql/youlai-admin.sql:/docker-entrypoint-initdb.d/youlai-admin.sql:ro
+    ports:
+      - 127.0.0.1:3306:3306
+
+  redis:
+    image: redis:7.2.3
+    container_name: redis
+    restart: unless-stopped
+    command: redis-server --requirepass 123456 --appendonly no --protected-mode no
+    environment:
+      - TZ=Asia/Shanghai
+    volumes:
+      - redis-data:/data
+    ports:
+      - 127.0.0.1:6379:6379
+
+  # RustFS：S3 协议兼容的对象存储服务
+  rustfs:
+    image: rustfs/rustfs:latest
+    container_name: rustfs
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      - TZ=Asia/Shanghai
+      - LANG=en_US.UTF-8
+      - RUSTFS_ACCESS_KEY=rustfs-admin
+      - RUSTFS_SECRET_KEY=rustfs-admin
+    volumes:
+      - rustfs-data:/data
+    ports:
+      - 127.0.0.1:9000:9000
+      - 127.0.0.1:9001:9001
+
+volumes:
+  mysql-data:
+  redis-data:
+  rustfs-data:

@@ -44,7 +44,7 @@ public class OpenApiConfig {
                 .info(new Info()
                         .title("youlai-boot 接口文档")
                         .description("youlai 全家桶（Java/Spring Boot 4）权限管理后台接口文档")
-                        .version("4.16.0")
+                        .version("4.17.0")
                         .license(new License()
                                 .name("Apache License 2.0")
                                 .url("http://www.apache.org/licenses/LICENSE-2.0")

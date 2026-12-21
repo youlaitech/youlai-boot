@@ -5,6 +5,7 @@ import cn.hutool.captcha.CaptchaUtil;
 import cn.hutool.captcha.generator.CodeGenerator;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
+import com.youlai.boot.auth.password.captcha.ModernCaptcha;
 import com.youlai.boot.auth.password.config.CaptchaProperties;
 import com.youlai.boot.auth.password.enums.CaptchaTypeEnum;
 import com.youlai.boot.auth.password.exception.CaptchaException;
@@ -46,7 +47,9 @@ public class CaptchaService {
         int codeLength = captchaProperties.getCode().getLength();
 
         AbstractCaptcha captcha;
-        if (CaptchaTypeEnum.CIRCLE.name().equalsIgnoreCase(captchaType)) {
+        if (CaptchaTypeEnum.MODERN.name().equalsIgnoreCase(captchaType)) {
+            captcha = new ModernCaptcha(width, height, codeGenerator, interfereCount);
+        } else if (CaptchaTypeEnum.CIRCLE.name().equalsIgnoreCase(captchaType)) {
             captcha = CaptchaUtil.createCircleCaptcha(width, height, codeLength, interfereCount);
         } else if (CaptchaTypeEnum.GIF.name().equalsIgnoreCase(captchaType)) {
             captcha = CaptchaUtil.createGifCaptcha(width, height, codeLength);

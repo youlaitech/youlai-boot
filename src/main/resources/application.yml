@@ -47,6 +47,8 @@ security:
     - /api/v1/auth/qr-code/status   # 扫码登录：查询状态
     - /api/v1/auth/qr-code/login    # 扫码登录：换取令牌
     - /api/v1/forms/public/** # 公开表单接口(匿名渲染/提交，Service 校验 is_public 总闸 + IP 限流)
+    - /api/v1/notices/my # 我的通知公告
+    - /api/v1/analytics/visits/** # 首页公开访问统计
     - /api/v1/health # 健康检查
     - /api/v1/realtime/ws # 实时连接握手，票据在拦截器校验
     - ${springdoc.swagger-ui.path:/swagger-ui.html} # Swagger UI 路径
