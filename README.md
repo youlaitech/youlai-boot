@@ -20,7 +20,7 @@
 [![在线预览](https://img.shields.io/badge/在线预览-2D8CF0?style=for-the-badge\&logo=google-chrome\&logoColor=white)](https://admin.youlai.tech)
 [![移动端预览](https://img.shields.io/badge/移动端预览-19BE6B?style=for-the-badge\&logo=android\&logoColor=white)](https://app.youlai.tech)
 [![阅读文档](https://img.shields.io/badge/阅读文档-8B5CF6?style=for-the-badge\&logo=gitbook\&logoColor=white)](https://www.youlai.tech/docs/server/spring-boot/)
-[![在线接口文档](https://img.shields.io/badge/在线接口文档-13C2C2?style=for-the-badge\&logo=swagger\&logoColor=white)](https://api.youlai.tech/doc.html)
+[![在线接口文档](https://img.shields.io/badge/在线接口文档-13C2C2?style=for-the-badge\&logo=swagger\&logoColor=white)](https://www.youlai.tech/doc.html)
 [![English](https://img.shields.io/badge/English-00B4D8?style=for-the-badge\&logo=google-translate\&logoColor=white)](./README.en.md)
 
 </div>
@@ -198,10 +198,12 @@ youlai-boot/
 
 **前端**
 
-| 项目                                                                   | 技术栈                  | 说明          | 更新状态 |
-| :------------------------------------------------------------------- | :------------------- | :---------- | :--- |
-| [vue3-element-admin](https://gitee.com/youlaiorg/vue3-element-admin) | Vue 3 + Element Plus | PC 管理前端（主推） | ✅️   |
-| [youlai-app](https://gitee.com/youlaiorg/youlai-app)                 | Vue 3 + UniApp       | 移动端 App     | ✅️   |
+| 项目                                                                   | 技术栈                                | 说明             | 更新状态 |
+| :------------------------------------------------------------------- | :--------------------------------- | :------------- | :--- |
+| [vue3-element-admin](https://gitee.com/youlaiorg/vue3-element-admin) | Vue 3 + Element Plus               | PC 管理前端（主推）    | ✅️   |
+| [react-antd-admin](https://gitee.com/youlaiorg/react-antd-admin)     | React 19 + Vite + TS + Ant Design  | React 版本       | ✅️   |
+| [react-arco-admin](https://gitee.com/haoxr/react-arco-admin)         | React 19 + Vite + TS + Arco Design | Arco Design 版本 | ✅️   |
+| [youlai-app](https://gitee.com/youlaiorg/youlai-app)                 | Vue 3 + UniApp                     | 移动端 App        | ✅️   |
 
 **后端**
 
